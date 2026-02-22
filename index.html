@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simple Frontend Example</title>
+    <style>
+      :root {
+        --bg: #f8f5ef;
+        --ink: #1a1a1a;
+        --accent: #1f6f8b;
+        --accent-2: #f08a5d;
+        --card: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Georgia", "Times New Roman", serif;
+        color: var(--ink);
+        background: radial-gradient(circle at 20% 20%, #fff3d6, var(--bg));
+      }
+
+      header {
+        padding: 48px 24px 24px;
+        text-align: center;
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: 40px;
+        letter-spacing: 0.5px;
+      }
+
+      p.lead {
+        margin: 0;
+        font-size: 18px;
+        opacity: 0.9;
+      }
+
+      main {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 24px;
+        display: grid;
+        gap: 24px;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid #eee;
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+        transition: transform 180ms ease, box-shadow 180ms ease;
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+      }
+
+      .card h2 {
+        margin: 0 0 8px;
+        font-size: 22px;
+      }
+
+      .button {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 10px 14px;
+        background: var(--accent);
+        color: white;
+        text-decoration: none;
+        border-radius: 12px;
+        font-size: 14px;
+      }
+
+      .button.alt {
+        background: var(--accent-2);
+      }
+
+      footer {
+        text-align: center;
+        padding: 32px 16px 48px;
+        font-size: 14px;
+        opacity: 0.8;
+      }
+
+      .counter {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 8px;
+      }
+
+      .counter button {
+        padding: 6px 10px;
+        border: 1px solid #ddd;
+        background: #fafafa;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+
+      .counter span {
+        min-width: 20px;
+        text-align: center;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Simple Frontend Example</h1>
+      <p class="lead">Static HTML + CSS + a tiny bit of JS</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Welcome</h2>
+        <p>This is a clean, single-file frontend example you can open directly in a browser.</p>
+        <a class="button" href="#features">View features</a>
+      </section>
+
+      <section class="card" id="features">
+        <h2>Features</h2>
+        <ul>
+          <li>Responsive grid layout</li>
+          <li>Simple hover effect</li>
+          <li>Small JS counter</li>
+        </ul>
+        <a class="button alt" href="#counter">Try counter</a>
+      </section>
+
+      <section class="card" id="counter">
+        <h2>Counter</h2>
+        <p>Click to adjust the value.</p>
+        <div class="counter">
+          <button id="dec">-</button>
+          <span id="count">0</span>
+          <button id="inc">+</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Built with plain HTML, CSS, and JS.
+    </footer>
+
+    <script>
+      const countEl = document.getElementById("count");
+      const decBtn = document.getElementById("dec");
+      const incBtn = document.getElementById("inc");
+
+      let count = 0;
+
+      function render() {
+        countEl.textContent = String(count);
+      }
+
+      decBtn.addEventListener("click", () => {
+        count -= 1;
+        render();
+      });
+
+      incBtn.addEventListener("click", () => {
+        count += 1;
+        render();
+      });
+
+      render();
+    </script>
+  </body>
+</html>
